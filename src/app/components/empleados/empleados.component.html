@@ -1,0 +1,45 @@
+<div class="main-container">
+  <div class="card">
+    <h1 class="titulo-epico">
+       ¡Está listo Inge, apruébeme por favor! 
+    </h1>
+
+    <h2> Lista de Empleados</h2>
+
+    <div class="stats">
+      <p><strong>Total de empleados:</strong> {{ empleados.length }}</p>
+    </div>
+
+    <form (ngSubmit)="agregarEmpleado()" #empleadoForm="ngForm">
+      <input type="text" placeholder="Nombre" [(ngModel)]="nuevoEmpleado.nombre" name="nombre" required />
+      <input type="text" placeholder="Cargo" [(ngModel)]="nuevoEmpleado.cargo" name="cargo" required />
+      <input type="email" placeholder="Email" [(ngModel)]="nuevoEmpleado.email" name="email" required />
+      <button type="submit">➕ Agregar</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Cargo</th>
+          <th>Email</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of empleados">
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.nombre }}</td>
+          <td>{{ emp.cargo }}</td>
+          <td>{{ emp.email }}</td>
+          
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <p>Hecho con cariño por <strong>Samuel </strong> — Angular + Laravel  tecnologias de internet2025</p>
+    </footer>
+  </div>
+</div>
